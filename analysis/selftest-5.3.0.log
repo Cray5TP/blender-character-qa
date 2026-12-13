@@ -1,0 +1,7 @@
+PASS 6 clean scenes: 0 false positives, healthy tunic mesh
+PASS 13 planted problems: 13 found by the expected check
+QA OK full: 100/100 faces
+PASS check_patch
+PASS command line: demo / fit / qa (exit 0 and 1) / passes
+PASS overpaint.py vs simulated ComfyUI server
+SELFTEST_OK 5 groups on Blender 5.3.0 | clean false positives 0/6 | planted found 13/13

@@ -1,0 +1,612 @@
+{
+ "5.3.0": {
+  "blender": "5.3.0",
+  "clean_scenes": 6,
+  "false_positives": 0,
+  "planted_problems": 13,
+  "planted_found": 13,
+  "qa_seconds_clean_median": 0.7875,
+  "qa_seconds_clean_max": 1.044,
+  "clean_detail": [
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 1.0,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.745
+   },
+   {
+    "scene": {
+     "build": 0.85,
+     "shoulder": 1.0,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.741
+   },
+   {
+    "scene": {
+     "build": 1.15,
+     "shoulder": 1.0,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.687
+   },
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 0.9,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 1.044
+   },
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 1.1,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.83
+   },
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 1.0,
+     "height": 1.9
+    },
+    "ok": true,
+    "seconds": 0.912
+   }
+  ],
+  "planted_detail": [
+   {
+    "plant": "poke",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "poke",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "poke",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "short",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure"
+    ]
+   },
+   {
+    "plant": "short",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure"
+    ]
+   },
+   {
+    "plant": "short",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure"
+    ]
+   },
+   {
+    "plant": "hole",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "exposure"
+    ]
+   },
+   {
+    "plant": "hole",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "exposure"
+    ]
+   },
+   {
+    "plant": "hole",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "exposure"
+    ]
+   },
+   {
+    "plant": "bulge",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "bulge",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "bulge",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "nogarment",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person"
+    ]
+   }
+  ],
+  "bench": {
+   "blender": "5.3.0",
+   "sensitivity": {
+    "poke": [
+     {
+      "shrink": 0.99,
+      "detected": false
+     },
+     {
+      "shrink": 0.98,
+      "detected": false
+     },
+     {
+      "shrink": 0.97,
+      "detected": false
+     },
+     {
+      "shrink": 0.96,
+      "detected": true
+     },
+     {
+      "shrink": 0.94,
+      "detected": true
+     },
+     {
+      "shrink": 0.92,
+      "detected": true
+     },
+     {
+      "shrink": 0.88,
+      "detected": true
+     }
+    ],
+    "hole": [
+     {
+      "radius_m": 0.03,
+      "detected": false
+     },
+     {
+      "radius_m": 0.05,
+      "detected": true
+     },
+     {
+      "radius_m": 0.07,
+      "detected": true
+     },
+     {
+      "radius_m": 0.1,
+      "detected": true
+     },
+     {
+      "radius_m": 0.16,
+      "detected": true
+     }
+    ],
+    "bulge": [
+     {
+      "push_m": 0.005,
+      "detected": false
+     },
+     {
+      "push_m": 0.01,
+      "detected": false
+     },
+     {
+      "push_m": 0.02,
+      "detected": true
+     },
+     {
+      "push_m": 0.04,
+      "detected": true
+     },
+     {
+      "push_m": 0.06,
+      "detected": true
+     }
+    ]
+   },
+   "scene_build_s": 0.62,
+   "make_tunic_s": 0.44,
+   "body_vertices": 11746,
+   "tunic_vertices": 6070,
+   "qa_seconds_median": 0.527,
+   "qa_seconds_by_check": {
+    "person": 0.236,
+    "exposure": 0.159,
+    "layering pants in tunic": 0.133
+   },
+   "qa_polys": {
+    "Mannequin": 11744,
+    "pants": 3648,
+    "tunic": 6002
+   },
+   "turnaround_4_views_270x405_s": 5.6,
+   "passes_3_renders_512_s": 2.55
+  }
+ },
+ "5.2.4": {
+  "blender": "5.2.4 LTS",
+  "clean_scenes": 6,
+  "false_positives": 0,
+  "planted_problems": 13,
+  "planted_found": 13,
+  "qa_seconds_clean_median": 0.799,
+  "qa_seconds_clean_max": 0.839,
+  "clean_detail": [
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 1.0,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.724
+   },
+   {
+    "scene": {
+     "build": 0.85,
+     "shoulder": 1.0,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.804
+   },
+   {
+    "scene": {
+     "build": 1.15,
+     "shoulder": 1.0,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.812
+   },
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 0.9,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.839
+   },
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 1.1,
+     "height": 1.75
+    },
+    "ok": true,
+    "seconds": 0.776
+   },
+   {
+    "scene": {
+     "build": 1.0,
+     "shoulder": 1.0,
+     "height": 1.9
+    },
+    "ok": true,
+    "seconds": 0.794
+   }
+  ],
+  "planted_detail": [
+   {
+    "plant": "poke",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "poke",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "poke",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "short",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure"
+    ]
+   },
+   {
+    "plant": "short",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure"
+    ]
+   },
+   {
+    "plant": "short",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "exposure"
+    ]
+   },
+   {
+    "plant": "hole",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "exposure"
+    ]
+   },
+   {
+    "plant": "hole",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "exposure"
+    ]
+   },
+   {
+    "plant": "hole",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "exposure"
+    ]
+   },
+   {
+    "plant": "bulge",
+    "scene": {
+     "build": 0.9
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "bulge",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "bulge",
+    "scene": {
+     "build": 1.15
+    },
+    "detected": true,
+    "failed_checks": [
+     "person",
+     "layering pants in tunic"
+    ]
+   },
+   {
+    "plant": "nogarment",
+    "scene": {
+     "build": 1.0
+    },
+    "detected": true,
+    "failed_checks": [
+     "person"
+    ]
+   }
+  ],
+  "bench": {
+   "blender": "5.2.4 LTS",
+   "sensitivity": {
+    "poke": [
+     {
+      "shrink": 0.99,
+      "detected": false
+     },
+     {
+      "shrink": 0.98,
+      "detected": false
+     },
+     {
+      "shrink": 0.97,
+      "detected": false
+     },
+     {
+      "shrink": 0.96,
+      "detected": true
+     },
+     {
+      "shrink": 0.94,
+      "detected": true
+     },
+     {
+      "shrink": 0.92,
+      "detected": true
+     },
+     {
+      "shrink": 0.88,
+      "detected": true
+     }
+    ],
+    "hole": [
+     {
+      "radius_m": 0.03,
+      "detected": false
+     },
+     {
+      "radius_m": 0.05,
+      "detected": true
+     },
+     {
+      "radius_m": 0.07,
+      "detected": true
+     },
+     {
+      "radius_m": 0.1,
+      "detected": true
+     },
+     {
+      "radius_m": 0.16,
+      "detected": true
+     }
+    ],
+    "bulge": [
+     {
+      "push_m": 0.005,
+      "detected": false
+     },
+     {
+      "push_m": 0.01,
+      "detected": false
+     },
+     {
+      "push_m": 0.02,
+      "detected": true
+     },
+     {
+      "push_m": 0.04,
+      "detected": true
+     },
+     {
+      "push_m": 0.06,
+      "detected": true
+     }
+    ]
+   },
+   "scene_build_s": 0.43,
+   "make_tunic_s": 0.47,
+   "body_vertices": 11746,
+   "tunic_vertices": 6070,
+   "qa_seconds_median": 0.488,
+   "qa_seconds_by_check": {
+    "person": 0.226,
+    "exposure": 0.153,
+    "layering pants in tunic": 0.126
+   },
+   "qa_polys": {
+    "Mannequin": 11744,
+    "pants": 3648,
+    "tunic": 6002
+   },
+   "turnaround_4_views_270x405_s": 7.54,
+   "passes_3_renders_512_s": 5.5
+  }
+ }
+}

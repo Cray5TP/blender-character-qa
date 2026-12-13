@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="results.js"></script>
+<style>
+.frame{width:1280px;height:520px;padding:40px 48px}
+h2{font:700 28px/1.15 Inter;letter-spacing:-.02em;margin:8px 0 4px}
+.sub{font:400 15px/1.4 Inter;color:var(--text-secondary)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.card{padding:18px 20px}
+.ver{font:700 15px 'JetBrains Mono';margin-bottom:12px}
+table{border-collapse:separate;border-spacing:6px;width:100%}
+th{font:500 12px 'JetBrains Mono';color:var(--text-secondary);text-align:center;padding:2px}
+td.l{font:500 13px Inter;color:var(--text-primary);text-align:left;white-space:nowrap}
+td.c{height:30px;border-radius:6px;text-align:center;font:700 13px 'JetBrains Mono';color:#0b0c0e}
+.y{background:var(--haiku)} .n{background:#e5484d;color:#fff} .e{background:#222}
+.clean{display:flex;gap:6px;margin-top:12px;align-items:center;font:500 12px 'JetBrains Mono';color:var(--text-secondary)}
+.clean span.k{padding:5px 8px;border-radius:6px;background:var(--haiku);color:#0b0c0e;font-weight:700}
+</style></head><body><div class="frame">
+<div class="eyebrow">selftest.py · planted problems × body build · 6 clean scenes</div>
+<h2>13 of 13 planted problems found, 0 of 6 clean scenes flagged, on both Blender versions</h2>
+<div class="sub">A cell is green when the check that should catch the problem failed. Build = torso and limb width of the mannequin (0.90 slim, 1.15 wide).</div>
+<div class="two" id="two"></div>
+</div>
+<script>
+const NAMES={poke:"tunic shrunk 12%",short:"tunic squashed (fit broken)",hole:"hole at the shoulder",bulge:"trousers bulge 6 cm",nogarment:"no garment at all"};
+const builds=[0.9,1.0,1.15];
+for(const ver of Object.keys(R)){
+  const x=R[ver]; let rows="";
+  for(const k of Object.keys(NAMES)){
+    let cells="";
+    for(const b of builds){
+      const e=x.planted_detail.find(p=>p.plant==k&&p.scene.build==b);
+      cells+=e?`<td class="c ${e.detected?"y":"n"}">${e.detected?"found":"MISSED"}</td>`:`<td class="c e"></td>`;
+    }
+    rows+=`<tr><td class="l">${NAMES[k]}</td>${cells}</tr>`;
+  }
+  const clean=x.clean_detail.map(c=>`<span class="k">${c.ok?"OK":"FLAG"}</span>`).join("");
+  document.getElementById("two").innerHTML+=`<div class="card"><div class="ver">Blender ${x.blender}</div>
+   <table><tr><th></th><th>build 0.90</th><th>build 1.00</th><th>build 1.15</th></tr>${rows}</table>
+   <div class="clean">6 clean scenes: ${clean}</div></div>`;
+}
+</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:600px;padding:28px}
+.win{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.bar span{margin-left:10px;font:500 12px 'JetBrains Mono';color:var(--text-tertiary)}
+pre{flex:1;padding:18px 20px;font:400 13px/1.6 'JetBrains Mono';color:#cfcfcf;white-space:pre;overflow:hidden}
+.p{color:var(--haiku)} .c{color:var(--text-primary)} .d{color:var(--text-tertiary)} .o{color:var(--haiku);font-weight:700} .b{color:#ff7478;font-weight:700}
+.cur{display:inline-block;width:8px;height:16px;background:#cfcfcf;vertical-align:-3px}
+</style></head><body><div class="frame"><div class="card win">
+<div class="bar"><i></i><i></i><i></i><span>blender-character-qa — bash</span></div><pre id="t"></pre></div></div>
+<script>
+const L=[
+ ["cmd","blender -b --factory-startup --python bcqa/cli.py -- demo --out demo.blend --plant poke"],
+ ["out","SAVED demo.blend"],
+ ["cmd","blender -b demo.blend --python bcqa/cli.py -- qa"],
+ ["out","<span class='b'>FAIL</span> person: Mannequin: tunic pokes into the body (31.9% of vertices)\n<span class='b'>FAIL</span> exposure: Mannequin: hole or opened seam (61.4% of the body that should be covered is visible)\n<span class='b'>FAIL</span> layering pants in tunic: Mannequin: pants shows through tunic (4.5%)\n<span class='b'>QA FAILED</span> (0.74 s)"],
+ ["cmd","echo $?"],
+ ["out","1"],
+ ["cmd","blender -b --factory-startup --python selftest.py"],
+ ["out","<span class='p'>PASS</span> 6 clean scenes: 0 false positives, healthy tunic mesh\n<span class='p'>PASS</span> 13 planted problems: 13 found by the expected check\n<span class='p'>PASS</span> check_patch\n<span class='p'>PASS</span> command line: demo / fit / qa (exit 0 and 1) / passes\n<span class='p'>PASS</span> overpaint.py vs simulated ComfyUI server\n<span class='o'>SELFTEST_OK</span> 5 groups on Blender 5.3.0 | clean false positives 0/6 | planted found 13/13"],
+];
+const CPS=60, PAUSE=0.5;
+const plan=[];let t0=0.5;
+for(const [k,s] of L){ if(k=="cmd"){plan.push([k,s,t0,t0+s.length/CPS]);t0+=s.length/CPS+0.3;} else {plan.push([k,s,t0,t0]);t0+=PAUSE+(s.split("\n").length>3?1.6:0.3);} }
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(t){
+  let h="",typing=false;
+  for(const [k,s,a,b] of plan){
+    if(t<a) break;
+    if(k=="cmd"){const n=Math.min(s.length,Math.floor((t-a)*CPS)); h+=`<span class='p'>$</span> <span class='c'>${esc(s.slice(0,n))}</span>`; if(n<s.length){typing=true;break;} h+="\n";}
+    else h+=s+"\n";
+  }
+  if(!typing) h+=`<span class='p'>$</span> `;
+  h+=`<span class="cur" style="opacity:${typing||Math.floor(t*2)%2==0?1:0}"></span>`;
+  document.getElementById('t').innerHTML=h;
+}
+render(0);
+</script></body></html>

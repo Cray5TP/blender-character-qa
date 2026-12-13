@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="results.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:40px 48px}
+h2{font:700 28px/1.15 Inter;letter-spacing:-.02em;margin:8px 0 4px}
+.sub{font:400 15px/1.4 Inter;color:var(--text-secondary)}
+.card{padding:22px 28px;margin-top:20px}
+.r{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:16px;margin:9px 0}
+.lab{font:500 14px 'JetBrains Mono';color:var(--text-secondary)}
+.bars{display:grid;gap:4px}
+.b{height:16px;border-radius:4px;display:flex;align-items:center;font:600 11px 'JetBrains Mono';color:#0b0c0e;padding-left:6px;white-space:nowrap}
+.legend{display:flex;gap:18px;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-top:14px}
+</style></head><body><div class="frame">
+<div class="eyebrow">analysis/bench.py · Windows 11, CPU only, perf_counter</div>
+<h2>QA takes under a second; the renders are the slow part</h2>
+<div class="sub">Mannequin with 11,746 body vertices, 6,070-vertex tunic, 3,648-polygon trousers.</div>
+<div class="card" id="c"></div>
+<div class="legend"><span style="color:var(--opus)">■ Blender 5.3.0</span><span style="color:var(--sonnet)">■ Blender 5.2.4 LTS</span></div>
+</div>
+<script>
+const keys=Object.keys(R), cols={"5.3.0":"var(--opus)","5.2.4":"var(--sonnet)"};
+const rows=[["make_tunic (one-piece garment)",b=>b.make_tunic_s],["QA person check",b=>b.qa_seconds_by_check.person],["QA exposure check",b=>b.qa_seconds_by_check.exposure],["QA layering check",b=>b.qa_seconds_by_check["layering pants in tunic"]],["QA, all checks, fresh scene (median of 6)",null],["overpaint inputs: 3 renders, 512x512",b=>b.passes_3_renders_512_s],["turnaround sheet: 4 views, 270x405",b=>b.turnaround_4_views_270x405_s]];
+const max=Math.max(...keys.map(k=>R[k].bench.turnaround_4_views_270x405_s));
+let h="";
+for(const [name,f] of rows){
+  h+=`<div class="r"><div class="lab">${name}</div><div class="bars">`+keys.map(k=>{
+    const val=f?f(R[k].bench):R[k].qa_seconds_clean_median;
+    return `<div class="b" style="width:${Math.max(7,val/max*100)}%;background:${cols[k]||"var(--opus)"}">${val.toFixed(2)} s</div>`}).join("")+`</div></div>`;
+}
+document.getElementById("c").innerHTML=h;
+</script></body></html>

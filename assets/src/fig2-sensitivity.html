@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="results.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:40px 48px}
+h2{font:700 28px/1.15 Inter;letter-spacing:-.02em;margin:8px 0 4px}
+.sub{font:400 15px/1.4 Inter;color:var(--text-secondary)}
+.card{padding:20px 24px;margin-top:16px}
+.t{font:600 16px Inter;margin-bottom:4px}.d{font:400 13px Inter;color:var(--text-secondary);margin-bottom:12px}
+.row{display:flex;gap:8px}
+.c{flex:1;border-radius:8px;padding:10px 4px;text-align:center;font:600 13px 'JetBrains Mono';color:#0b0c0e}
+.c small{display:block;font:500 11px 'JetBrains Mono';margin-top:3px}
+.y{background:var(--haiku)} .n{background:#3a3a3a;color:#cfcfcf}
+</style></head><body><div class="frame">
+<div class="eyebrow">analysis/bench.py · smallest planted problem the QA still reports</div>
+<h2>Detection limits: a 4% shrink, a 5 cm hole and a 2 cm bulge</h2>
+<div class="sub">Same limits on Blender 5.2.4 and 5.3.0. Grey = not reported. Anything smaller than these is below the thresholds on purpose (poke 3%, exposure 1%, layering 1%).</div>
+<div id="o"></div></div>
+<script>
+const v=Object.keys(R)[0], S=R[v].bench.sensitivity, same=Object.keys(R).every(k=>JSON.stringify(R[k].bench.sensitivity)==JSON.stringify(R[v].bench.sensitivity));
+function row(title,desc,arr,lab,unit){
+  return `<div class="card"><div class="t">${title}</div><div class="d">${desc}</div><div class="row">`+arr.map(e=>`<div class="c ${e.detected?"y":"n"}">${lab(e)}<small>${e.detected?"reported":"not reported"}</small></div>`).join("")+`</div></div>`;
+}
+document.getElementById("o").innerHTML=
+ row("Tunic shrunk into the body (check: person)","tunic scaled in X/Y about its centre; torso half-width about 17 cm",S.poke,e=>Math.round((1-e.shrink)*100)+"% smaller")+
+ row("Hole in the tunic (check: exposure)","faces within a radius of the left shoulder deleted",S.hole,e=>Math.round(e.radius_m*100)+" cm radius")+
+ row("Trousers push out through the tunic (check: layering)","trouser vertices above knee height moved outward along their normals",S.bulge,e=>(e.push_m*100)+" cm out");
+if(!same) document.getElementById("o").innerHTML+="<div class='d'>versions differ</div>";
+</script></body></html>

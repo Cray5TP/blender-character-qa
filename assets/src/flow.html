@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:960px;height:540px;padding:26px 30px;display:grid;grid-template-columns:330px 1fr;gap:26px}
+.stage{position:relative;overflow:hidden;padding:0}
+.stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.stage .tag{position:absolute;left:12px;bottom:12px;font:700 13px 'JetBrains Mono';padding:5px 10px;border-radius:6px;color:#0b0c0e}
+.tri{display:none;position:absolute;inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:100%;gap:6px;padding:6px;background:#0b0c0e}
+.tri img{position:static;width:100%;height:100%;min-height:0;border-radius:8px;object-fit:contain}
+.right{display:flex;flex-direction:column;gap:14px}
+.steps{display:grid;gap:8px}
+.step{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface-1);font:500 15px 'JetBrains Mono';color:var(--text-tertiary);transition:none}
+.step b{font-weight:700}
+.step.on{color:var(--text-primary);border-color:var(--haiku)}
+.step.fail.on{border-color:#e5484d}
+.n{width:24px;height:24px;border-radius:6px;background:#2c2c2c;display:grid;place-items:center;font-size:13px}
+.on .n{background:var(--haiku);color:#0b0c0e}.fail.on .n{background:#e5484d;color:#fff}
+pre{flex:1;margin:0;padding:16px 18px;font:400 13px/1.6 'JetBrains Mono';color:#cfcfcf;white-space:pre-wrap;overflow:hidden}
+.p{color:var(--haiku)}.f{color:#ff7478}.d{color:var(--text-tertiary)}
+</style></head><body><div class="frame">
+<div class="card stage" id="stage"><img id="a" src="img/bare.png"><img id="b" src="img/clean.png" style="opacity:0">
+  <div class="tri" id="tri"><img src="img/front.png"><img src="img/pass_mask.png"><img src="img/pass_depth.png"></div>
+  <span class="tag" id="tag"></span></div>
+<div class="right">
+  <div class="steps" id="steps"></div>
+  <div class="card" style="flex:1;display:flex"><pre id="t"></pre></div>
+</div>
+</div>
+<script>
+const S=[["garment.py","make_tunic(body, rig)"],["model_qa.py","run_all(body)  clean"],["model_qa.py","run_all(body)  shrunk 12%"],["passes + overpaint.py","mask · depth · ComfyUI"]];
+const poke=QA.poke.checks.find(c=>!c.check.startsWith("layering")&&!c.ok);
+const clean=QA.clean.checks;
+const L=[
+ [0.3,0,"<span class='p'>$</span> blender -b demo.blend --python bcqa/cli.py -- fit"],
+ [1.2,0,"FIT {\"open_loops\": 4, \"nonmanifold\": 0, \"spikes\": 0}"],
+ [3.0,1,"<span class='p'>$</span> ... -- qa"],
+ ...clean.map((c,i)=>[3.5+i*0.55,1,"<span class='p'>PASS</span> "+c.check+": "+c.message.replace(/^QA OK [^:]*: /,"")]),
+ [5.3,1,"QA OK"],
+ [6.2,2,"<span class='p'>$</span> ... -- qa   <span class='d'># tunic shrunk into the body</span>"],
+ ...QA.poke.checks.map((c,i)=>[6.7+i*0.5,2,"<span class='f'>FAIL</span> "+c.check+": "+c.message.replace(/^[^:]*: /,"")]),
+ [8.5,2,"<span class='f'>QA FAILED</span>  (exit code 1)"],
+ [9.2,3,"<span class='p'>$</span> ... -- passes --out shot.png"],
+ [10.0,3,"shot.png (beauty) · shot_mask.png · shot_depth.png · shot_info.json"],
+ [10.8,3,"<span class='d'># then: python bcqa/overpaint.py shot.png \"prompt\"</span>"],
+];
+function stepOf(t){return t<3?0:t<6.2?1:t<9.2?2:3}
+function render(t){
+  const s=stepOf(t);
+  document.getElementById("steps").innerHTML=S.map((x,i)=>`<div class="step ${i==2?"fail":""} ${i==s?"on":""}"><span class="n">${i+1}</span><span><b>${x[0]}</b> ${x[1]}</span></div>`).join("");
+  const a=document.getElementById("a"),b=document.getElementById("b"),tri=document.getElementById("tri"),tag=document.getElementById("tag");
+  tri.style.display=s==3?"grid":"none";
+  a.style.opacity=1;
+  if(s==0){a.src="img/bare.png";b.src="img/clean.png";b.style.opacity=Math.max(0,Math.min(1,(t-1.2)/0.8));tag.textContent=t<1.6?"BODY + RIG":"TUNIC GENERATED";tag.style.background="#cfcfcf"}
+  else if(s==1){a.src="img/clean.png";b.style.opacity=0;tag.textContent="QA OK";tag.style.background="var(--haiku)"}
+  else if(s==2){a.src="img/poke.png";b.style.opacity=0;tag.textContent="QA FAIL";tag.style.background="#e5484d";tag.style.color="#fff"}
+  else{tag.textContent="";}
+  tag.style.display=tag.textContent?"block":"none";
+  if(s!=2)tag.style.color="#0b0c0e";
+  document.getElementById("t").innerHTML=L.filter(l=>t>=l[0]&&l[1]==s).map(l=>l[2]).join("\n");
+}
+render(0);
+</script></body></html>
