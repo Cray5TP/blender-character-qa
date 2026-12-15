@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="튜닉 생성, 검사 통과, 줄인 튜닉은 검사 실패, 덧그리기용 마스크·깊이 출력" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+몸을 뚫고 나온 옷을 그대로 렌더한 그림(왼쪽)과 `model_qa.run_all()` 판정을 옆에 붙인 그림(오른쪽)이에요. 실패한 검사 3개를 0.7초에 찾았어요. 저장소의 렌더로 만들어요: `blender -b --factory-startup --python analysis/make_renders.py` 다음 `python analysis/before_after.py`.
+
 ## 🤔 왜 만들었나요
 
 옷이 몸 안으로 파고들거나, 팔을 움직이면 어깨 이음매가 벌어지거나, 바지가 튜닉을 뚫고 보이는 문제는 숫자로 찾으면 싸고, 한 시간 렌더한 뒤에 찾으면 비싸요. 이 스크립트 세 개는 캐릭터 제작 작업에서 나왔고, 여기서는 정리하고 영어로 옮기고 다운로드 에셋 없이 명령줄로 돌아가게 만들었어요.

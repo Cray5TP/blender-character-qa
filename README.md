@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Generate a tunic, QA passes, a shrunk tunic fails QA, then the mask and depth passes for overpaint" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+The same render of a garment that pokes into the body, as is (left) and with the verdict of `model_qa.run_all()` next to it (right), 3 failed checks in 0.7 s. Made from the repo's own renders: `blender -b --factory-startup --python analysis/make_renders.py`, then `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 A garment that sinks into the body, a seam that opens when the arm moves, or trousers that show through a tunic are cheap to find with numbers and expensive to find after an hour of rendering. These three scripts came out of a character pipeline; here they are cleaned up, translated and made runnable from the command line with no downloaded assets.
