@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="렌더하기 전에 깨진 옷을 잡아내요. 심어 둔 문제 13개 중 13개를 찾았고, 정상 장면 6개는 하나도 틀리게 잡지 않았어요." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="렌더하기 전에 깨진 옷을 잡아내요. 심어 둔 문제 13개 중 13개를 찾았고, 정상 장면 6개는 하나도 틀리게 잡지 않았어요." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,7 +21,7 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="같은 마네킹: 옷 없음, 정상, 심어 둔 문제 3가지와 검사 결과" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="같은 마네킹: 옷 없음, 정상, 심어 둔 문제 3가지와 검사 결과" width="100%"></p>
 
 > [!TIP]
 > **이미 리깅된 캐릭터가 있나요?** 먼저 `qa`를 돌려 보세요: `blender -b yourfile.blend --python bcqa/cli.py -- qa --body 몸_메시_이름`. 검사가 실패하면 종료 코드 1로 끝나서 렌더 대기열을 멈추는 데 쓸 수 있어요.
@@ -30,7 +30,7 @@
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 몸을 뚫고 나온 옷을 그대로 렌더한 그림(왼쪽)과 `model_qa.run_all()` 판정을 옆에 붙인 그림(오른쪽)이에요. 실패한 검사 3개를 0.7초에 찾았어요. 저장소의 렌더로 만들어요: `blender -b --factory-startup --python analysis/make_renders.py` 다음 `python analysis/before_after.py`.
 
@@ -78,11 +78,11 @@ python bcqa/overpaint.py shot.png "a woman in a green wool coat, 35mm photo" --s
 - **속도.** 새로 만든 장면의 검사는 중앙값 5.3.0에서 0.79초(최대 1.04초), 5.2.4에서 0.80초(최대 0.84초)예요. `make_tunic` 호출 전체는 0.44초, 0.47초고요. 느린 쪽은 렌더예요. 270x405 4방향 턴어라운드 시트(Eevee, 16샘플)는 5.6초와 7.5초, 512x512 덧그리기 입력 3장은 2.6초와 5.5초 걸렸어요. 이 저장소의 모든 그림은 한 장에 1~4초짜리 렌더로 만들었고 합쳐도 10분이 훨씬 안 돼요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1-matrix.png" alt="그림 1 검출 표"><br><sub><b>그림 1</b> 심은 문제 x 체형, 두 Blender 버전 모두 13개 중 13개 검출, 정상 6개 통과.</sub></td>
-<td width="50%"><img src="assets/fig2-sensitivity.png" alt="그림 2 검출 한계"><br><sub><b>그림 2</b> 아직 잡히는 가장 작은 문제: 4% 축소, 5 cm 구멍, 2 cm 돌출.</sub></td>
+<td width="50%"><img src="assets/fig1-matrix.ko.png" alt="그림 1 검출 표"><br><sub><b>그림 1</b> 심은 문제 x 체형, 두 Blender 버전 모두 13개 중 13개 검출, 정상 6개 통과.</sub></td>
+<td width="50%"><img src="assets/fig2-sensitivity.ko.png" alt="그림 2 검출 한계"><br><sub><b>그림 2</b> 아직 잡히는 가장 작은 문제: 4% 축소, 5 cm 구멍, 2 cm 돌출.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3-time.png" alt="그림 3 시간"><br><sub><b>그림 3</b> 검사는 1초 미만이고 렌더가 시간을 가장 많이 써요. 파랑 5.3.0, 주황 5.2.4.</sub></td>
-<td><img src="assets/fig4-sheet.png" alt="그림 4 턴어라운드 시트"><br><sub><b>그림 4</b> <code>qa --sheet</code>가 쓰는 턴어라운드 시트.</sub></td>
+<td><img src="assets/fig3-time.ko.png" alt="그림 3 시간"><br><sub><b>그림 3</b> 검사는 1초 미만이고 렌더가 시간을 가장 많이 써요. 파랑 5.3.0, 주황 5.2.4.</sub></td>
+<td><img src="assets/fig4-sheet.ko.png" alt="그림 4 턴어라운드 시트"><br><sub><b>그림 4</b> <code>qa --sheet</code>가 쓰는 턴어라운드 시트.</sub></td>
 </tr></table>
 
 ## ⚙️ 동작 방식

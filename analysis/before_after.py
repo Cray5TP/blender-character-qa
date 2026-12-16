@@ -4,6 +4,7 @@
   python analysis/before_after.py
 """
 import json
+import sys
 import re
 import textwrap
 import textwrap
@@ -12,11 +13,18 @@ from pathlib import Path
 import matplotlib
 from PIL import Image, ImageDraw, ImageFont
 
+KO = "--ko" in sys.argv  # Korean twin: python analysis/before_after.py --ko -> before-after.ko.png
 W, PAD, PH = 1600, 40, 620  # canvas width, padding, panel image height
 BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170)
 
 
 def _font(size, bold=False):
+    if KO:  # Hangul-capable system font (Windows: Malgun Gothic)
+        for n in ("malgunbd.ttf" if bold else "malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"):
+            try:
+                return ImageFont.truetype(n, size)
+            except OSError:
+                pass
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / name), size)
 
@@ -43,13 +51,13 @@ def compose(before, after, cap_before, cap_after, out):
     ph = max(im.height for im in ims) + 24
     canvas = Image.new("RGB", (W, PAD + 70 + ph + 120), BG)
     d = ImageDraw.Draw(canvas)
-    for k, (im, label, cap, col) in enumerate(zip(ims, ("Before", "After"), (cap_before, cap_after),
+    for k, (im, label, cap, col) in enumerate(zip(ims, (("이전", "이후") if KO else ("Before", "After")), (cap_before, cap_after),
                                                   ((239, 120, 70), (52, 211, 153)))):
         x = PAD + k * (pw + PAD)
         d.text((x, PAD), label, font=_font(34, True), fill=col)
         d.rounded_rectangle((x, PAD + 70, x + pw, PAD + 70 + ph), 12, fill=PANEL)
         canvas.paste(im, (x + (pw - im.width) // 2, PAD + 70 + (ph - im.height) // 2))
-        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 62)), font=_font(19), fill=DIM, spacing=6)
+        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 44 if KO else 62)), font=_font(19), fill=DIM, spacing=6)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out)
 
@@ -70,6 +78,6 @@ after = Image.new("RGB", (render.width + card.width, render.height))
 after.paste(render, (0, 0))
 after.paste(card, (render.width, 0))
 compose(render, after,
-        "Render of a garment that pokes into the body: no automatic check, a person has to spot it",
-        "Same scene, planted fault: model_qa.run_all() fails 3 checks before any render time is spent",
-        ROOT / "assets" / "before-after.png")
+        "몸을 뚫고 들어간 옷의 렌더예요. 자동 검사가 없으면 사람이 직접 찾아야 해요" if KO else "Render of a garment that pokes into the body: no automatic check, a person has to spot it",
+        "같은 장면에 심은 결함이에요. model_qa.run_all()이 렌더 시간을 쓰기 전에 검사 3개를 실패로 판정해요" if KO else "Same scene, planted fault: model_qa.run_all() fails 3 checks before any render time is spent",
+        ROOT / "assets" / ("before-after.ko.png" if KO else "before-after.png"))
