@@ -28,6 +28,10 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Generate a tunic, QA passes, a shrunk tunic fails QA, then the mask and depth passes for overpaint" width="88%"></p>
 
+## 🌱 New here?
+
+In 3D animation you often put clothes on a 3D character. A coat that sinks into the body, a hole at the shoulder or trousers poking through a tunic only show up after a long render, and then you must render again. These Blender scripts build a simple one-piece garment on a character and check the result with numbers before you render, in under a second. They are for 3D artists who render characters in Blender and want a safety check. The headline "13 of 13" means we deliberately broke the scene in 13 ways and the check caught every one. "0 false alarms" means that in 6 healthy scenes it complained about nothing. Note that we planted the problems ourselves, so real-world results may be less perfect.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -77,6 +81,8 @@ Measured on 2026-12-14, Windows 11, CPU only, Blender 5.3.0 and 5.2.4 LTS, proce
 - **Detection limits.** The QA reports a 4% shrink, a 5 cm hole and a 2 cm bulge, but not 3%, 3 cm and 1 cm. That is by design: the thresholds are 3% poke, 1% exposure and 1% layering.
 - **Speed.** QA on a freshly built scene takes a median 0.79 s (max 1.04 s) on 5.3.0 and 0.80 s (max 0.84 s) on 5.2.4. The whole `make_tunic` call is 0.44 s and 0.47 s. The slow part is rendering: a 4-view turnaround sheet at 270x405 (Eevee, 16 samples) took 5.6 s and 7.5 s, the three overpaint inputs at 512x512 took 2.6 s and 5.5 s. All figures in this repo came from renders of 1-4 s each, well under 10 minutes in total.
 
+**How to read the numbers:** "planted problems reported" should be as high as possible (13/13 is all) and "clean scenes flagged" as low as possible (0/6 means no false alarm); a tool that fails the first misses real mistakes, and one that fails the second cries wolf. For QA time, lower is better: 0.79 s is nothing next to the minutes or hours of a render. The detection limits show how small a mistake can be before the tool stays quiet: it reports a 4% shrink but not 3%, which is by design so tiny harmless overlaps do not raise alarms.
+
 <table><tr>
 <td width="50%"><img src="assets/fig1-matrix.png" alt="Fig. 1 detection matrix"><br><sub><b>Fig. 1</b> Planted problems x body build on both Blender versions: 13 of 13 found, 6 of 6 clean scenes pass.</sub></td>
 <td width="50%"><img src="assets/fig2-sensitivity.png" alt="Fig. 2 detection limits"><br><sub><b>Fig. 2</b> Smallest planted problem still reported: 4% shrink, 5 cm hole, 2 cm bulge.</sub></td>
@@ -113,6 +119,32 @@ Measured on 2026-12-14, Windows 11, CPU only, Blender 5.3.0 and 5.2.4 LTS, proce
 - **`overpaint.py` is verified only against a simulated ComfyUI server** (placement inside the mask, retry on neon output, refusal to save a broken result). I did not run a real diffusion model for this release, so image quality is unmeasured.
 - Only the tunic is generated (`make_pants` in `demo.py` is a demo helper). No add-on panel yet, only the command line. One machine, one OS, Blender 5.2.4 and 5.3.0 only.
 - Left out of the original scripts: a color-preservation pass for one specific colored cloth, and a project-specific render script.
+
+## 📖 Words used here
+
+- **Blender:** a free 3D program for modelling, animating and rendering. Version "5.2.4 LTS" is a long-term-support release, kept stable for longer.
+- **Headless (`-b`):** running Blender without its window, from the command line.
+- **Rig / bone weights / Mixamo names:** a rig is the skeleton inside a character that lets it move. Bone weights say how strongly each bone pulls each part of the skin. Mixamo is a popular service whose bone names (like `mixamorig:Hips`) many tools expect.
+- **Garment / tunic / skin:** the piece of clothing, here a one-piece tunic with a belt, and the surface of the body it is built from.
+- **Mesh / vertex / face / normal:** a mesh is a 3D surface made of corner points (vertices) joined into faces. A normal is the direction a surface points, so "outward".
+- **Shape key:** a saved alternative shape of a mesh, such as a smile or a body build.
+- **Penetration / poke:** when a garment sinks into the body instead of sitting on it.
+- **Non-manifold edge / open loop / hole:** mesh mistakes: an edge shared in a broken way, a gap in the surface's border, or a missing patch.
+- **Ray / ray cast:** a straight line shot from a point to see what it hits first. Used here to see whether skin is visible with nothing over it.
+- **Layering:** inner clothes (trousers) must not be visible through outer clothes (tunic).
+- **Turnaround sheet:** one image showing the character from several sides.
+- **QA (quality assurance):** a check made before delivery.
+- **Planted problem:** a mistake we put in on purpose, so we know the right answer.
+- **Recall / false positive:** recall is the share of real problems the check finds; a false positive is an alarm raised on a healthy scene.
+- **Exit code 1 / selftest:** a program tells the system it failed by ending with a non-zero exit code, which can stop an automatic render queue. The selftest runs the tool's own built-in checks.
+- **Render / Eevee / samples:** rendering turns the 3D scene into a picture. Eevee is Blender's fast renderer, and samples are how many tries per pixel (more is cleaner and slower).
+- **Overpaint / diffusion model / ComfyUI / ControlNet:** an AI image model repaints the render, ComfyUI is the program that runs it, and ControlNet keeps the shape fixed using a depth picture.
+- **Mask / depth pass / beauty / bounding box:** a mask marks the character area, a depth pass shows distance from the camera, beauty is the normal render, and a bounding box is the rectangle around the character.
+- **Neon artifact:** bright green or cyan blotches that a bad AI result can contain; the tool rejects them.
+- **GPU / CPU:** the graphics chip, which AI image models need, versus the main processor, which is all the QA check uses.
+- **ms / s / mm / cm / m:** units: milliseconds, seconds, millimetres, centimetres, metres.
+- **JSON / CLI / seed / Pillow:** JSON is a text file of data; a CLI is used by typing commands; a seed is the number that makes AI randomness repeatable; Pillow is a Python picture library.
+- **MIT:** a licence that lets you use and change the code freely.
 
 ## ⭐ If this helped
 
